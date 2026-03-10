@@ -19,3 +19,8 @@ To test caching: delete images in `images/thumb/` and access endpoint again
 ## Images
 Add images to `images/full/`
 Resized images saved in `images/thumb/`
+## Resources
+Express Documentation(https://expressjs.com/)
+sharp Documentation(https://sharp.pixelplumbing.com/)
+Node.js File System(https://nodejs.org/api/fs.html)
+Jasmine Documentation(https://jasmine.github.io/)
