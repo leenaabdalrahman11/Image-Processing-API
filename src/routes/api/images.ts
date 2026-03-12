@@ -1,32 +1,36 @@
-import express from "express";
+import express, { Request, Response } from "express";
 import { processImage } from "../../utilities/imageProcessor";
 import fs from "fs";
 import path from "path";
 
 const images = express.Router();
 
-images.get("/", async (req, res) => {
+images.get("/", async (req: Request, res: Response): Promise<void> => {
   const filename = req.query.filename as string;
   const width = parseInt(req.query.width as string);
   const height = parseInt(req.query.height as string);
 
   if (!filename || !width || !height) {
-    return res
+     res
       .status(400)
       .json({ error: "please provide filename , width and height" });
+      return;
   }
 
   if (isNaN(width) || isNaN(height)) {
-    return res.status(400).json({ error: "width and height must be numbers" });
+     res.status(400).json({ error: "width and height must be numbers" });
+     return;
   }
 
   if (width <= 0 || height <= 0) {
-    return res.status(400).json({ error: "width and height must be positive" });
+    res.status(400).json({ error: "width and height must be positive" });
+    return;
   }
 
   const inputPath = path.resolve("./images/full", filename);
   if (!fs.existsSync(inputPath)) {
-    return res.status(404).json({ error: "image not found" });
+     res.status(404).json({ error: "image not found" });
+     return;
   }
 
   try {
